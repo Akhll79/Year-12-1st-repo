@@ -1,0 +1,24 @@
+1. check if the present has been added to the text file. 
+2. look at the present file and see if everything has been printed out.
+3. look in the text file to see if everything has been outputted. 
+4. see if the text file has been updated as the change has been made in the terminal.
+5. print everything out and see if it work correctly wjile being formatted the way it should be. 
+6. see if it print out accurately. 
+7. see if it actually stops. 
+
+
+
+
+def presents():
+    number_child = int(input("How many children are we getting presents for? "))
+    
+  
+    with open("presents.txt", "a") as f:
+        for i in range(number_child):
+            present_request = input("What present would you like? ")
+            f.write(present_request + "\n")  
+
+
+with open("presents.txt", "r") as o:
+    print("\nSaved presents:")
+    print(o.read())
