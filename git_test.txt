@@ -1,0 +1,8 @@
+My name is Akash
+
+On the 14/12/2026 I lost all of my work because I didn't save it.
+
+In future I will:
+git add <files I want to keep>
+git commit -m "<Message about the changes I made>"
+git push (To github)
