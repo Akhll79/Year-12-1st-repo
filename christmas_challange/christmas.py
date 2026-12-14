@@ -3,9 +3,27 @@ def presents():
     
     with open("christmas_challange/presents.txt", "a") as f:
         for i in range(number_child):
-            name=input("enter childs name: ")
-            age=input("enter childs age: ")
-            country = input("Enter childs country: ")
+            while True:
+                name = input("Enter the childs name: ")
+                if name.isdigit():
+                    print("Your name cannot be a number.")
+                else:
+                    break
+
+            while True:           
+                age=input("enter childs age: ")
+                if age.isalpha():
+                    print("Your age cannot be a letter.")
+                else:
+                    break
+
+            while True:
+                country = input("Enter childs country: ")
+                if country.isdigit():
+                    print("Your country cannot be a number.")
+                else:
+                    break
+
             present_request = input("What present would you like? ")
             f.write(f"{name} {age} {country} {present_request} Requested\n")
 
@@ -17,7 +35,11 @@ def present_view():
 def update_status():
     with open("christmas_challange/presents.txt", "r") as f:
         filedata = f.read()
-        filedata = filedata.replace('Requested', 'Completed')
+        update_choice = int(input("Do you want to change the status to [2] Manufactured or [3] Ready for delivery? : "))
+        if update_choice == 2:
+            filedata = filedata.replace('Requested', 'Manufactured')
+        else:
+            filedata = filedata.replace('Manufactured', 'Ready for delivery')  
 
     with open("christmas_challange/presents.txt", "w") as f:
         f.write(filedata)

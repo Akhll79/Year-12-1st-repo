@@ -1,7 +1,11 @@
 def update_status():
     with open("christmas_challange/presents.txt", "r") as f:
         filedata = f.read()
-        filedata = filedata.replace('Requested', 'Completed')
+        update_choice = int(input("Do you want to change the status to [2] Manufactured or [3] Ready for delivery? : "))
+        if update_choice == 2:
+            filedata = filedata.replace('Requested', 'Manufactured')
+        else:
+            filedata = filedata.replace('Requested', 'Ready for delivery')  
 
     with open("christmas_challange/presents.txt", "w") as f:
         f.write(filedata)
