@@ -8,7 +8,7 @@ def presents():
                 if name.isdigit():
                     print("Your name cannot be a number.")
                 else:
-                    break
+                    break  #jhgygddy
 
             while True:           
                 age=input("enter childs age: ")
